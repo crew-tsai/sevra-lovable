@@ -23,7 +23,7 @@ export function DeviceMockup({ desktopSrc, mobileSrc, alt, url = "app.sevra.ai",
             <span className="h-3 w-3 rounded-full bg-[#28c840]" />
           </div>
           <div className="flex-1 flex justify-center">
-            <div className="px-3 py-1 rounded-md bg-background/60 text-[11px] text-muted-foreground font-mono">
+            <div className="px-3 py-1 rounded-md bg-background/60 text-xs text-muted-foreground font-mono">
               {url}
             </div>
           </div>

@@ -1,8 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 @layer base {
   :root {
@@ -16,8 +16,10 @@
     --popover: 0 0% 100%;
     --popover-foreground: 240 22% 7%;
 
-    /* Coral CTA */
-    --primary: 11 100% 62%;               /* #FF5A3C */
+    /* Coral CTA. Deepened from #FF5A3C (2.99:1 against white, under the
+       4.5:1 WCAG AA asks of text) so white button labels and coral links
+       read; the marketing scope keeps the brighter brand coral. */
+    --primary: 11 90% 45%;                /* #DA310B, 4.74:1 */
     --primary-foreground: 0 0% 100%;
 
     /* Soft gray surface */
@@ -36,31 +38,33 @@
 
     --border: 240 14% 91%;                /* #E6E6EB */
     --input: 240 14% 91%;
-    --ring: 11 100% 62%;
+    --ring: 11 90% 45%;
 
     --radius: 0.5rem;
 
     /* Brand gradient */
     --gradient-brand: linear-gradient(135deg, #FF5A3C 0%, #7C4DFF 100%);
 
-    /* Crisis-specific tokens — light surfaces */
-    --risk-critical: 11 100% 55%;
+    /* Crisis-specific tokens — light surfaces. Each is mostly used as text
+       on its own -bg, so each clears 4.5:1 there (it was 1.9:1 for the
+       yellow, 2.7:1 for the green). */
+    --risk-critical: 0 74% 42%;           /* #BA1C1C, 5.7:1 on its bg */
     --risk-critical-bg: 11 100% 96%;
-    --risk-high: 11 100% 62%;
+    --risk-high: 15 85% 40%;              /* #BD3B0F, 5.0:1 */
     --risk-high-bg: 11 100% 96%;
-    --risk-medium: 45 93% 47%;
+    --risk-medium: 35 92% 29%;            /* #8E5506, 5.8:1 */
     --risk-medium-bg: 45 93% 96%;
-    --risk-low: 142 71% 40%;
+    --risk-low: 142 72% 27%;              /* #137638, 5.3:1 */
     --risk-low-bg: 142 71% 95%;
 
     --sidebar-background: 240 20% 98%;
     --sidebar-foreground: 240 12% 33%;
-    --sidebar-primary: 11 100% 62%;
+    --sidebar-primary: 11 90% 45%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 240 14% 95%;
     --sidebar-accent-foreground: 240 22% 7%;
     --sidebar-border: 240 14% 91%;
-    --sidebar-ring: 11 100% 62%;
+    --sidebar-ring: 11 90% 45%;
 
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
   }
@@ -96,5 +100,43 @@
     --ring: 11 100% 62%;
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+  }
+}
+
+/* On a large monitor the app was read with glasses on (roadmap review,
+   2026-11-13). Sizes are in rem, so this scales text and spacing together. */
+@media (min-width: 1600px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+/* Reports → Export PDF prints the page. The sidebar is a fixed element of
+   its own, outside the layout's classes, so it is hidden here. Charts and
+   cards keep their colours, and a card is not split across two sheets. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  .peer[data-side] {
+    display: none !important;
+  }
+  html,
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background: #ffffff !important;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+}
+
+/* On a phone, Approvals pins its decision bar to the bottom of the screen
+   (data-action-bar). The assistant's launcher moves above it rather than
+   sitting on the Approve button. */
+@media (max-width: 639px) {
+  body:has([data-action-bar]) [data-stripes-launcher] {
+    bottom: 9.5rem;
   }
 }

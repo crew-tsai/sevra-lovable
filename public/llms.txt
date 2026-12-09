@@ -1,11 +1,13 @@
 # Sevra
 
-> AI-powered crisis management platform that helps enterprise communications teams detect, decide, and respond to reputation crises in real time.
+> AI-powered crisis management platform that helps organizations detect, decide, and respond to reputation crises in real time.
 
-Sevra brings together social monitoring, crisis-level scoring (L0–L4), AI-drafted statements, approvals, and distribution in one workspace — built for crisis teams in aviation, hospitality, finance, healthcare, energy, retail, and the public sector.
+Sevra brings together social and news monitoring, computed crisis levels (L0–L4), AI-drafted statements in the language of the crisis, approvals, distribution, and institutional memory in one workspace — built for crisis teams across transportation, healthcare, financial services, utilities and telecoms, construction, retail and hospitality, education and the public sector.
+
+The workspace adapts to the customer's industry: incident fields, the incident taxonomy, AI classification, and drafted communications all use the vocabulary of that sector.
 
 ## Pages
 
 - [Home](/): Product overview, value propositions, and demo request.
-- [Product](/product): Modules including Signal Monitor, Crisis Levels, Sevra AI Assistant, Approvals, Distribution, Live Dashboard, Audit Log, and Reports.
+- [Product](/product): Modules including Signal Monitor, Crisis Levels, Sevra AI Assistant, Approvals & Workflow, Distribution, Live Dashboard, Institutional Memory, and Reports & Audit.
 - [About](/about): The team behind Sevra and the company's mission.
