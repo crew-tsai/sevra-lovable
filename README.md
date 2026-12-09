@@ -23,7 +23,7 @@ This site is separate from the Sevra app. Changing it can't break the product or
 2. **Every claim must be true today.** Only describe features the product actually has. Every number must come from measured data. Ask the Sevra engineering team before adding or changing a stat, a badge (e.g. certifications like SOC 2) or a feature claim. The current stats (~9 min, < 1 min) were measured in production in December 2026.
 3. **Both languages, always.** Every text has an English (`en`) and a Spanish (`es`) version side by side. Lists such as modules, team members, stats and features are matched **by position**: the 3rd Spanish item translates the 3rd English one. Add, remove or reorder them in both languages at once. The build fails if a Spanish text is missing.
 4. **Don't change these:**
-   - The demo request form's fields and where it sends them (`leads`). Sales reads these leads in the Sevra app.
+   - The demo request form's fields and where it sends them (`src/lib/leads.ts`, the `leads` table in the Sevra app's database). Sales reads these leads in the Sevra app. `.env` and `src/integrations/supabase/` belong to Lovable Cloud and are **not** used by the form.
    - The industry values in `src/lib/industries.ts`. You may change how they *display*, but not the values themselves.
    - The links in `src/lib/site.ts`. "Log in" and the Privacy, Terms and Data deletion pages live in the Sevra app. Meta checks the legal pages, so they must keep working.
 5. **No new backend.** This site has no database of its own, no sign-in and no AI features. Don't connect Lovable Cloud, Supabase or any other service to it.

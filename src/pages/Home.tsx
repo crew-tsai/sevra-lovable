@@ -41,8 +41,8 @@ export default function Home() {
     setLoading(true);
     // Loaded on submit: the Supabase library is most of the page's weight and
     // only this form needs it.
-    const { supabase } = await import("@/integrations/supabase/client");
-    const { error } = await supabase.from("leads").insert([parsed.data as { name: string; email: string; company?: string; industry?: string; message?: string }]);
+    const { leadsDb } = await import("@/lib/leads");
+    const { error } = await leadsDb.from("leads").insert([parsed.data as { name: string; email: string; company?: string; industry?: string; message?: string }]);
     setLoading(false);
     if (error) {
       // The rate limit raises 53400 with a sentence written for the person who
