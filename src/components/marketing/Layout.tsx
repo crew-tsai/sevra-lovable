@@ -1,7 +1,7 @@
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import sevraLogo from "@/assets/sevra-logo-dark.png";
+import sevraLogo from "@/assets/sevra-logo-transparent.png";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { useMessages } from "@/i18n";
 import { marketingLayoutMessages } from "@/i18n/messages/marketing-layout";
