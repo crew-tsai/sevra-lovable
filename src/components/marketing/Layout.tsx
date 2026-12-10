@@ -31,7 +31,7 @@ export default function Layout() {
             <img
               src={sevraLogo}
               alt={m.logoHome}
-              className="h-10 sm:h-14 md:h-24 lg:h-32 w-auto"
+              className="h-8 sm:h-10 md:h-12 lg:h-14 w-auto"
             />
           </Link>
           <nav className="hidden md:flex items-center gap-8">
@@ -94,7 +94,7 @@ export default function Layout() {
       <footer className="border-t border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <img src={sevraLogo} alt={m.logo} className="h-12 sm:h-16 md:h-24 lg:h-32 w-auto" />
+            <img src={sevraLogo} alt={m.logo} className="h-9 sm:h-11 md:h-14 lg:h-16 w-auto" />
             <span className="text-xs sm:text-sm text-muted-foreground">
               © {new Date().getFullYear()} Sevra · {m.productBy}{" "}
               <a
