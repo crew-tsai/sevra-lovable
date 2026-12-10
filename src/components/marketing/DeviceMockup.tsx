@@ -8,8 +8,12 @@ interface DeviceMockupProps {
   className?: string;
 }
 
-const TITANIUM =
-  "linear-gradient(150deg, #f8fafc 0%, #c8ced5 16%, #8d949c 42%, #e2e7ec 58%, #7c838b 82%, #eef2f6 100%)";
+const DEVICE_MATERIALS = {
+  frame: "var(--device-frame-gradient)",
+  button: "var(--device-button-gradient)",
+  lens: "var(--device-lens-gradient)",
+  glass: "var(--device-glass-gradient)",
+} as const;
 
 function StatusBarIcons() {
   return (
@@ -33,61 +37,95 @@ function StatusBarIcons() {
 
 function IPhone17({ src, alt, className }: { src: string; alt: string; className?: string }) {
   return (
-    <div className={cn("relative", className)} style={{ containerType: "inline-size" }}>
-      {/* side buttons: action + volume on the left, power on the right */}
+    <div
+      className={cn("relative isolate", className)}
+      style={{ containerType: "inline-size" }}
+      data-device="iphone-17"
+    >
+      {/* Machined side buttons sit just behind the front enclosure. */}
       <span
-        className="absolute -left-[0.55%] top-[15.5%] h-[4.2%] w-[1.1%] rounded-l-[3px]"
-        style={{ background: TITANIUM }}
+        className="absolute -left-[0.45%] top-[15.5%] h-[4%] w-[1%] rounded-l-full"
+        style={{ background: DEVICE_MATERIALS.button, boxShadow: "var(--device-button-shadow)" }}
       />
       <span
-        className="absolute -left-[0.55%] top-[23.5%] h-[7.5%] w-[1.1%] rounded-l-[3px]"
-        style={{ background: TITANIUM }}
+        className="absolute -left-[0.45%] top-[23%] h-[7%] w-[1%] rounded-l-full"
+        style={{ background: DEVICE_MATERIALS.button, boxShadow: "var(--device-button-shadow)" }}
       />
       <span
-        className="absolute -left-[0.55%] top-[33%] h-[7.5%] w-[1.1%] rounded-l-[3px]"
-        style={{ background: TITANIUM }}
+        className="absolute -left-[0.45%] top-[32%] h-[7%] w-[1%] rounded-l-full"
+        style={{ background: DEVICE_MATERIALS.button, boxShadow: "var(--device-button-shadow)" }}
       />
       <span
-        className="absolute -right-[0.55%] top-[25%] h-[11%] w-[1.1%] rounded-r-[3px]"
-        style={{ background: TITANIUM }}
+        className="absolute -right-[0.45%] top-[24.5%] h-[10.5%] w-[1%] rounded-r-full"
+        style={{ background: DEVICE_MATERIALS.button, boxShadow: "var(--device-button-shadow)" }}
       />
 
-      {/* titanium frame */}
+      {/* A thin rear lip gives the enclosure depth without a heavy chrome ring. */}
+      <span
+        className="absolute inset-y-[0.35%] inset-x-[0.7%] -z-10 translate-x-[0.7%] rounded-[14%]"
+        style={{ background: "hsl(var(--device-edge-shadow))" }}
+      />
+
       <div
-        className="relative rounded-[12%] p-[2%]"
-        style={{
-          background: TITANIUM,
-          boxShadow:
-            "0 28px 55px -14px hsl(0 0% 0% / 0.65), inset 0 0 0 1px hsl(0 0% 100% / 0.45), inset 0 0 12px hsl(0 0% 0% / 0.25)",
-        }}
+        className="relative rounded-[14%] p-[1.3%]"
+        style={{ background: DEVICE_MATERIALS.frame, boxShadow: "var(--device-frame-shadow)" }}
       >
-        {/* black bezel */}
-        <div className="relative overflow-hidden rounded-[9.5%] bg-black p-[1%]">
-          {/* screen */}
-          <div className="relative aspect-[390/887] w-full overflow-hidden rounded-[8%] bg-white">
-            {/* status bar */}
-            <div className="absolute inset-x-0 top-0 z-20 flex h-[5%] items-center justify-between px-[7.5%] text-black">
-              <span className="font-semibold leading-none tracking-tight" style={{ fontSize: "3.8cqw" }}>
+        <span
+          className="pointer-events-none absolute inset-[0.4%] z-40 rounded-[13.6%]"
+          style={{ boxShadow: "var(--device-rim-shadow)" }}
+          aria-hidden="true"
+        />
+
+        {/* Narrow black bezel, closer to a real edge-to-edge display. */}
+        <div
+          className="relative overflow-hidden rounded-[12.6%] p-[0.7%]"
+          style={{ background: "hsl(var(--device-bezel))" }}
+        >
+          <div
+            className="relative aspect-[402/874] w-full overflow-hidden rounded-[11.6%]"
+            style={{ background: "hsl(var(--device-screen))", boxShadow: "var(--device-screen-shadow)" }}
+          >
+            <div
+              className="absolute inset-x-0 top-0 z-20 flex h-[6.5%] items-center justify-between px-[7%]"
+              style={{ color: "hsl(var(--device-screen-foreground))" }}
+            >
+              <span className="font-semibold leading-none tracking-tight" style={{ fontSize: "3.6cqw" }}>
                 9:41
               </span>
               <StatusBarIcons />
             </div>
 
-            {/* dynamic island */}
-            <div className="absolute left-1/2 top-[1.3%] z-30 h-[4.05%] w-[31.8%] -translate-x-1/2 rounded-full bg-black">
-              <span className="absolute right-[15%] top-1/2 h-[36%] w-[8%] -translate-y-1/2 rounded-full bg-[#13222f]" />
+            <div
+              className="absolute left-1/2 top-[1.15%] z-30 h-[3.8%] w-[29%] -translate-x-1/2 rounded-full"
+              style={{ background: "hsl(var(--device-bezel))", boxShadow: "var(--device-island-shadow)" }}
+            >
+              <span
+                className="absolute right-[13%] top-1/2 aspect-square h-[48%] -translate-y-1/2 rounded-full"
+                style={{ background: DEVICE_MATERIALS.lens }}
+              />
+              <span
+                className="absolute right-[17%] top-[31%] h-[8%] w-[3%] rounded-full"
+                style={{ background: "hsl(var(--device-glass) / 0.32)" }}
+              />
             </div>
 
-            {/* app screen */}
             <img
               src={src}
               alt={alt}
-              className="absolute inset-x-0 bottom-0 h-[95%] w-full object-cover"
+              className="absolute inset-x-0 bottom-0 h-[93.5%] w-full object-cover object-top"
               loading="lazy"
             />
 
-            {/* home indicator */}
-            <span className="absolute bottom-[0.9%] left-1/2 z-30 h-[0.75%] w-[34%] -translate-x-1/2 rounded-full bg-black/75" />
+            {/* Very restrained glass reflections keep the interface readable. */}
+            <span
+              className="pointer-events-none absolute inset-0 z-30 rounded-[11.6%]"
+              style={{ background: DEVICE_MATERIALS.glass }}
+              aria-hidden="true"
+            />
+            <span
+              className="absolute bottom-[0.8%] left-1/2 z-40 h-[0.55%] w-[32%] -translate-x-1/2 rounded-full"
+              style={{ background: "hsl(var(--device-screen-foreground) / 0.78)" }}
+            />
           </div>
         </div>
       </div>
