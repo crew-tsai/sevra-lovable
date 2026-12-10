@@ -37,7 +37,7 @@ export function DeviceMockup({ desktopSrc, mobileSrc, alt, url = "app.sevra.ai",
           className="rounded-[2rem] border-[6px] border-foreground/90 bg-foreground/90 overflow-hidden"
           style={{ boxShadow: "0 25px 50px -12px hsl(0 0% 0% / 0.6)" }}
         >
-          <div className="relative bg-card rounded-[1.5rem] overflow-hidden">
+          <div className="relative bg-card rounded-[1.5rem] overflow-hidden pt-6">
             <div className="absolute top-1 left-1/2 -translate-x-1/2 h-4 w-16 rounded-full bg-foreground/90 z-10" />
             <img src={mobileSrc} alt={`${alt} on mobile`} className="w-full h-auto block" loading="lazy" />
           </div>
@@ -47,7 +47,7 @@ export function DeviceMockup({ desktopSrc, mobileSrc, alt, url = "app.sevra.ai",
       {/* Mobile shown stacked on small screens */}
       <div className="sm:hidden mt-6 mx-auto w-[60%] max-w-[240px]">
         <div className="rounded-[2rem] border-[6px] border-foreground/90 bg-foreground/90 overflow-hidden shadow-2xl">
-          <div className="relative bg-card rounded-[1.5rem] overflow-hidden">
+          <div className="relative bg-card rounded-[1.5rem] overflow-hidden pt-6">
             <div className="absolute top-1 left-1/2 -translate-x-1/2 h-4 w-16 rounded-full bg-foreground/90 z-10" />
             <img src={mobileSrc} alt={`${alt} on mobile`} className="w-full h-auto block" loading="lazy" />
           </div>
