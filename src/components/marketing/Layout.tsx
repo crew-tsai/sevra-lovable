@@ -5,7 +5,7 @@ import sevraLogo from "@/assets/sevra-logo-dark.png";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { useMessages } from "@/i18n";
 import { marketingLayoutMessages } from "@/i18n/messages/marketing-layout";
-import { DATA_DELETION_URL, PRIVACY_URL, SIGN_IN_URL, TERMS_URL } from "@/lib/site";
+import { DATA_DELETION_URL, PRIVACY_URL, TERMS_URL } from "@/lib/site";
 
 const NAV: ReadonlyArray<{ to: string; key: "home" | "ourProduct" | "aboutUs"; end?: boolean }> = [
   { to: "/", key: "home", end: true },
@@ -52,12 +52,6 @@ export default function Layout() {
           </nav>
           <div className="flex items-center gap-2">
             <LanguageToggle />
-            <a
-              href={SIGN_IN_URL}
-              className="inline-flex items-center justify-center rounded-md bg-primary px-3 sm:px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 transition"
-            >
-              {m.logIn}
-            </a>
             <button
               type="button"
               aria-label={open ? m.closeMenu : m.openMenu}
@@ -116,7 +110,6 @@ export default function Layout() {
           <div className="flex items-center gap-x-6 gap-y-2 flex-wrap justify-center text-sm text-muted-foreground">
             <Link to="/product" className="hover:text-foreground">{m.product}</Link>
             <Link to="/about" className="hover:text-foreground">{m.about}</Link>
-            <a href={SIGN_IN_URL} className="hover:text-foreground">{m.logIn}</a>
             <a href={PRIVACY_URL} className="hover:text-foreground">{m.privacy}</a>
             <a href={TERMS_URL} className="hover:text-foreground">{m.terms}</a>
             <a href={DATA_DELETION_URL} className="hover:text-foreground">{m.dataDeletion}</a>
